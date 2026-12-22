@@ -8,7 +8,7 @@ from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 
-from asli_ctc import engine, explain, flags, parse
+from asli_ctc import ai_reader, engine, explain, flags, parse
 from asli_ctc.engine import Offer
 from asli_ctc.samples import SAMPLES
 
@@ -51,7 +51,7 @@ class TextIn(BaseModel):
 def parse_text(body: TextIn):
     if len(body.text) > MAX_TEXT:
         raise HTTPException(413, "Text too long")
-    return parse.parse_text(body.text)
+    return ai_reader.read_offer(body.text)
 
 
 @app.post("/api/parse-pdf")
@@ -65,7 +65,7 @@ async def parse_pdf(file: UploadFile = File(...)):
         raise HTTPException(400, "Could not read this PDF. Try pasting the text instead.")
     if not text.strip():
         raise HTTPException(400, "This PDF has no text layer (it may be a scan). Paste the text instead.")
-    result = parse.parse_text(text[:MAX_TEXT])
+    result = ai_reader.read_offer(text[:MAX_TEXT])
     result["text"] = text[:MAX_TEXT]
     return result
 
@@ -84,4 +84,4 @@ def analyse_offers(body: CompareIn):
 
 @app.get("/api/health")
 def health():
-    return {"ok": True}
+    return {"ok": True, "ai_reader": bool(ai_reader.api_key())}
