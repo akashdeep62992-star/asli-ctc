@@ -92,7 +92,7 @@ def compare(results: list[dict]) -> list[str]:
     for r, n in ((a, na), (b, nb)):
         m12 = r["exit"][11] if len(r["exit"]) > 11 else None
         if m12 and m12["exit_cost"]:
-            out.append(f"Agar {n} ko 12 mahine mein chhoda to {rs(m12['exit_cost'])} wapas dena padega.")
+            out.append(f"Agar {n} ko 12 mahine mein chhoda to {rs(m12['exit_cost'])} tak wapas dena pad sakta hai.")
     return out
 
 

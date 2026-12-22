@@ -62,7 +62,7 @@ function renderVerdict(lines) {
     html += `<p>First-year cash: ${na} ${inr(a.year1_cash)} · ${nb} ${inr(b.year1_cash)}.</p>`;
     r.forEach(x => {
       const row = x.exit[state.months[r.indexOf(x)] - 1];
-      if (row && row.exit_cost) html += `<p>Leave ${x.offer.company || "it"} after ${row.month} months and you owe <b style="color:var(--red)">${inr(row.exit_cost)}</b>.</p>`;
+      if (row && row.exit_cost) html += `<p>Leave ${x.offer.company || "it"} after ${row.month} months and you may owe up to <b style="color:var(--red)">${inr(row.exit_cost)}</b>.</p>`;
     });
   }
   el.classList.toggle("bad", fakes.length > 0);
@@ -163,7 +163,7 @@ function renderOffer(i, r) {
   c.querySelector(".slider").value = m;
   const row = r.exit[m - 1];
   c.querySelector(".exit-txt").innerHTML = row.exit_cost
-    ? `You would have earned ${inr(row.earned_so_far)} in hand, and owe <b class="cost">${inr(row.exit_cost)}</b> (${[row.bond ? "bond " + inr(row.bond) : "", row.clawback ? "joining bonus back " + inr(row.clawback) : ""].filter(Boolean).join(", ")}). Net: ${inr(row.net_if_leave)}.`
+    ? `You would have earned ${inr(row.earned_so_far)} in hand, and may owe up to <b class="cost">${inr(row.exit_cost)}</b> (${[row.bond ? "bond " + inr(row.bond) : "", row.clawback ? "joining bonus back " + inr(row.clawback) : ""].filter(Boolean).join(", ")}). Net: ${inr(row.net_if_leave)}.`
     : `Nothing to pay back. You would have earned ${inr(row.earned_so_far)} in hand.`;
 
   c.querySelector(".hl").innerHTML = r.explain.map(l => `<li>${l}</li>`).join("");

@@ -67,5 +67,5 @@ HR Desk: globalsoft.hr.desk@gmail.com
 SAMPLES = {
     "nimbus": {"title": "Nimbus Cloudworks (sample)", "text": NIMBUS},
     "kaveri": {"title": "Kaveri Infotech (sample)", "text": KAVERI},
-    "globalsoft": {"title": "GlobalSoft Career Solutions (fake sample)", "text": GLOBALSOFT},
+    "globalsoft": {"title": "Globalsoft Career Solutions (fake sample)", "text": GLOBALSOFT},
 }
