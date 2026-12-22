@@ -197,6 +197,11 @@ function onEdit(i, inp) {
 (async function init() {
   try {
     state.samples = await api("/api/samples");
+    // Links like /?a=nimbus&b=globalsoft open those samples directly.
+    const q = new URLSearchParams(location.search);
+    const keys = state.samples.map(s => s.key);
+    ["a", "b"].forEach((p, i) => { if (keys.includes(q.get(p))) state.picks[i] = q.get(p); });
+    if (q.get("m")) state.months = state.months.map(() => Math.min(36, Math.max(1, +q.get("m") || 12)));
     state.offers = state.picks.map(sampleFields);
     buildCards();
     await run();
