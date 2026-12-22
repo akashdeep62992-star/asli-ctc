@@ -69,4 +69,4 @@ This gives an estimate, not tax or legal advice. The old tax regime, scanned (im
 
 ## AI use
 
-The app uses Adaption's hosted model only to read letters, never for maths. We used an AI coding assistant for research and to draft code to our design. We chose the idea, the rules and the checks, and tested everything.
+The app uses Adaption's model to read letters, never for maths. An AI coding assistant helped us with research and code. We chose the idea and scope, and we review and test what goes in.
