@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Asli CTC: what your offer really pays</title>
+<meta name="description" content="Turn a campus offer letter into real monthly in-hand pay, the cost of breaking the bond, and fake-offer warnings. Compare two offers side by side.">
+<meta property="og:title" content="Asli CTC: what your offer really pays">
+<meta property="og:description" content="CTC / 12 is not your salary. See your real in-hand pay, bond cost and fake-offer flags.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>₹</text></svg>">
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <h1>Asli CTC</h1>
+    <p class="tag">Your offer letter, in rupees that actually reach your account.</p>
+  </div>
+</header>
+
+<main class="wrap">
+  <section id="verdict" class="verdict" aria-live="polite">Loading the sample offers…</section>
+
+  <section class="offers" id="offers"></section>
+
+  <section class="foot-notes">
+    <h2>How it works</h2>
+    <ul>
+      <li>Plain code does every calculation: new-regime income tax for FY 2026-27 (Rs 75,000 standard deduction, no tax up to Rs 12 lakh taxable income, 4% cess), employee PF at 12% with the new Rs 25,000 wage ceiling, and state professional tax.</li>
+      <li>The offer reader pulls numbers out of your letter. You can check and fix every field before trusting the result.</li>
+      <li>Red flags come from government advisories on fake job offers (MHA / I4C, AICTE). Each flag links its source.</li>
+      <li>Sample companies are made up. This is an estimate, not tax or legal advice.</li>
+    </ul>
+  </section>
+</main>
+
+<template id="offer-tpl">
+  <article class="offer">
+    <div class="src">
+      <label>Offer
+        <select class="pick"></select>
+      </label>
+      <div class="own" hidden>
+        <input type="file" class="pdf" accept="application/pdf" aria-label="Upload offer letter PDF">
+        <textarea class="paste" rows="5" placeholder="…or paste the offer letter text here"></textarea>
+        <button class="read" type="button">Read this letter</button>
+        <p class="err" hidden></p>
+      </div>
+    </div>
+
+    <h2 class="cname"></h2>
+    <div class="big">
+      <span class="lbl">In hand, a normal month</span>
+      <span class="inhand"></span>
+      <span class="vs"></span>
+    </div>
+
+    <div class="bar" aria-label="Where the CTC goes"></div>
+    <ul class="legend"></ul>
+
+    <ul class="flags"></ul>
+
+    <div class="exit">
+      <label>If I leave after <output class="mo">12</output> months
+        <input type="range" class="slider" min="1" max="36" value="12">
+      </label>
+      <p class="exit-txt"></p>
+    </div>
+
+    <details class="hinglish" open>
+      <summary>Explain in Hinglish</summary>
+      <ul class="hl"></ul>
+    </details>
+
+    <details class="fields">
+      <summary>Check the numbers we read</summary>
+      <div class="grid"></div>
+      <p class="notes"></p>
+    </details>
+  </article>
+</template>
+
+<script src="/static/app.js"></script>
+</body>
+</html>
