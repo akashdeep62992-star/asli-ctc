@@ -57,3 +57,5 @@ details summary { cursor: pointer; font-weight: 600; }
 @media (max-width: 520px) { .inhand { font-size: 34px; } .legend, .grid { grid-template-columns: 1fr; } }
 .offer.fake .inhand { color: var(--mut); text-decoration: line-through; }
 .hint { margin: 0; font-size: 13px; color: var(--mut); }
+
+.readnote{font-size:.85rem;color:var(--muted,#5a6478);margin:.4rem 0 0}

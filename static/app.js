@@ -6,7 +6,7 @@ const FIELDS = [
   ["hra", "HRA", "number"], ["special", "Special allowance", "number"],
   ["other_fixed", "Other fixed pay", "number"], ["variable", "Variable pay (target)", "number"],
   ["joining_bonus", "Joining bonus", "number"], ["clawback_months", "Bonus clawback (months)", "number"],
-  ["gratuity_in_ctc", "Gratuity in CTC", "number"], ["insurance", "Insurance in CTC", "number"],
+  ["employer_pf", "Company PF in CTC (yearly, blank = calculate)", "number"], ["gratuity_in_ctc", "Gratuity in CTC", "number"], ["insurance", "Insurance in CTC", "number"],
   ["bond_amount", "Bond amount", "number"], ["bond_months", "Bond period (months)", "number"],
   ["fee_asked", "Fee / deposit asked", "number"], ["hr_email", "HR email", "text"],
   ["employer_pf_in_ctc", "Company PF is inside CTC", "check"],
@@ -115,6 +115,18 @@ async function readOwn(i) {
       throw new Error("Choose a PDF or paste the letter text.");
     }
     state.offers[i] = parsed.fields;
+    let note = c.querySelector(".readnote");
+    if (!note) {
+      note = document.createElement("p");
+      note.className = "readnote";
+      err.after(note);
+    }
+    const rej = (parsed.ai_rejected || []).length;
+    note.textContent = parsed.reader === "ai"
+      ? "Read by AI (Adaption). Every rupee figure was checked against your letter" +
+        (rej ? `; ${rej} figure${rej > 1 ? "s" : ""} not found in the letter ${rej > 1 ? "were" : "was"} dropped.` : ".") +
+        " Check the fields below."
+      : (parsed.ai_error || "Read by the built-in reader.") + " Check the fields below.";
     await run();
     c.querySelector(".fields").open = true;
   } catch (e) {

@@ -19,7 +19,7 @@ DEFAULT_MODEL = "gemma-4-26b-a4b-it"
 TIMEOUT = 25
 
 MONEY = ["ctc", "basic", "hra", "special", "variable", "joining_bonus", "gratuity_in_ctc",
-         "insurance", "bond_amount", "fee_asked"]
+         "insurance", "bond_amount", "fee_asked", "employer_pf"]
 INTS = ["bond_months", "clawback_months"]
 BOOLS = ["employer_pf_in_ctc", "joining_bonus_in_ctc", "interview_held"]
 STRS = ["company", "role", "state", "hr_email"]
@@ -29,6 +29,7 @@ PROMPT = """You read Indian campus job offer letters. Return ONLY a JSON object 
 company, role, state (Indian state of the work location), hr_email,
 ctc, basic, hra, special, variable, joining_bonus, gratuity_in_ctc, insurance  (ANNUAL rupees as plain numbers,
   convert "6 LPA" to 600000 and monthly figures to annual only if the letter gives no annual figure),
+employer_pf (ANNUAL employer PF contribution in rupees, if the letter gives it),
 employer_pf_in_ctc (true if the employer PF share is part of the CTC),
 joining_bonus_in_ctc (true if the joining bonus is counted inside the CTC),
 clawback_months (months within which the joining bonus must be repaid on leaving),

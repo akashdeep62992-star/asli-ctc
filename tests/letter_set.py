@@ -15,7 +15,7 @@ Special allowance: 1.8 L
 Employer contribution to PF: 0.36 L
 Please confirm by email to people@orbitaldatalabs.com.""",
         "expect": {"ctc": 540000, "basic": 216000, "hra": 108000, "special": 180000,
-                   "state": "Karnataka", "employer_pf_in_ctc": True},
+                   "state": "Karnataka", "employer_pf_in_ctc": True, "employer_pf": 36000},
     },
     {
         "id": "monthly_only",
@@ -29,7 +29,7 @@ Employer PF  Rs. 1,800 per month
 In addition, a variable pay of Rs. 20,400 per year is paid on performance.
 Regards, HR, Tessellate Systems (hr@tessellate.co.in)""",
         "expect": {"ctc": 420000, "basic": 180000, "hra": 90000, "special": 108000,
-                   "variable": 20400, "state": "Telangana", "employer_pf_in_ctc": True},
+                   "variable": 20400, "state": "Telangana", "employer_pf_in_ctc": True, "employer_pf": 21600},
     },
     {
         "id": "monthly_annual_columns",
@@ -44,7 +44,7 @@ Employer PF | 1,800 | 21,600
 Total CTC | 42,050 | 5,04,600
 Contact: careers@marinasoftware.in""",
         "expect": {"ctc": 504600, "basic": 240000, "hra": 96000, "special": 147000,
-                   "state": "Tamil Nadu", "employer_pf_in_ctc": True},
+                   "state": "Tamil Nadu", "employer_pf_in_ctc": True, "employer_pf": 21600},
     },
     {
         "id": "prose_bond",
@@ -80,7 +80,7 @@ This sign-on amount is outside the CTC and is recoverable in full if you leave b
 hr@fernhill.in""",
         "expect": {"ctc": 900000, "basic": 360000, "hra": 180000, "special": 316800,
                    "joining_bonus": 75000, "clawback_months": 12, "state": "Haryana",
-                   "employer_pf_in_ctc": True},
+                   "employer_pf_in_ctc": True, "employer_pf": 43200},
     },
     {
         "id": "bond_in_words",
@@ -107,6 +107,6 @@ Gratuity (as per Payment of Gratuity Act) Rs. 9,615, Special Allowance Rs. 1,88,
 people@saltlakedigital.in""",
         "expect": {"ctc": 540000, "basic": 200000, "hra": 80000, "special": 188785,
                    "variable": 40000, "gratuity_in_ctc": 9615, "state": "West Bengal",
-                   "employer_pf_in_ctc": True},
+                   "employer_pf_in_ctc": True, "employer_pf": 21600},
     },
 ]

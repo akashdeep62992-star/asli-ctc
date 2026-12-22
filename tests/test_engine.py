@@ -120,3 +120,13 @@ def test_only_ctc_given_is_estimated_and_said_so():
 def test_unknown_state_is_reported():
     r = engine.calculate(simple_offer(state="Atlantis"))
     assert any("Atlantis" in n for n in r["notes"])
+
+
+def test_stated_employer_pf_is_used():
+    from asli_ctc.engine import Offer, calculate
+    o = Offer(ctc=504600, basic=240000, hra=96000, special=147000,
+              employer_pf_in_ctc=True, employer_pf=21600, state="Tamil Nadu")
+    r = calculate(o)
+    assert r["ctc_check"]["adds_up"]
+    assert r["not_in_pocket"]["employer_pf"] == 21600
+    assert r["annual"]["employee_pf"] == 21600

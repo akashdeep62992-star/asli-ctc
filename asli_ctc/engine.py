@@ -29,6 +29,7 @@ class Offer:
     # Costs the company counts in CTC that never reach your account.
     employer_pf_in_ctc: bool = True
     pf_capped: bool = True             # PF on min(wages, ceiling) or on full wages
+    employer_pf: float = 0             # annual employer PF as written in the letter, if given
     gratuity_in_ctc: float = 0         # amount shown in the breakup
     insurance: float = 0
     other_benefits: float = 0
@@ -83,6 +84,9 @@ def pf_wages_monthly(o: Offer) -> float:
 
 
 def employee_pf_annual(o: Offer) -> float:
+    if o.employer_pf_in_ctc and o.employer_pf > 0:
+        # The letter states the PF amount; the employee share is on the same base.
+        return o.employer_pf
     wages = pf_wages_monthly(o)
     base = min(wages, rules.PF_WAGE_CEILING) if o.pf_capped else wages
     return rules.PF_RATE * base * 12

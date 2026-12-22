@@ -88,7 +88,9 @@ def parse_text(text: str) -> dict:
 
     if "employer_pf" in out:
         out["employer_pf_in_ctc"] = True
-        out.pop("employer_pf")
+        # Keep the stated amount only if it looks annual (a monthly figure would be tiny).
+        if not (out.get("ctc") and 0.01 * out["ctc"] <= out["employer_pf"] <= 0.15 * out["ctc"]):
+            out.pop("employer_pf")
     else:
         out["employer_pf_in_ctc"] = False
 
@@ -159,7 +161,7 @@ def numbers_appear(fields: dict, text: str) -> list[str]:
     monthly figure written in the letter.
     """
     money = ["ctc", "basic", "hra", "special", "variable", "joining_bonus", "gratuity_in_ctc",
-             "insurance", "bond_amount", "fee_asked"]
+             "insurance", "bond_amount", "fee_asked", "employer_pf"]
     nums = _numbers(text)
     present = set(round(n) for n in nums) | set(round(n * 12) for n in nums)
     return [k for k in money if fields.get(k) and round(fields[k]) not in present]
