@@ -47,19 +47,25 @@ function renderVerdict(lines) {
   const r = state.results;
   const fakes = r.filter(x => x.flags.some(f => f.level === "red" && ["fee", "free_email", "no_interview"].includes(f.rule)));
   let html = "";
-  if (r.length >= 2) {
+  fakes.forEach(x => { html += `<p style="color:var(--red)"><b style="color:var(--red)">${x.offer.company || "One offer"}</b> looks like a fake offer. Its salary numbers mean nothing. Do not pay anything.</p>`; });
+  if (r.length >= 2 && !fakes.length) {
     const [a, b] = r;
     const na = a.offer.company || "Offer A", nb = b.offer.company || "Offer B";
     const diff = a.monthly_inhand - b.monthly_inhand;
     const hi = diff >= 0 ? na : nb;
-    html += `<p><b>${hi}</b> pays <b>${inr(Math.abs(diff))}</b> more in a normal month.</p>`;
+    const ctcDiff = a.ctc - b.ctc;
+    if (ctcDiff && Math.sign(ctcDiff) === Math.sign(diff || 1) && Math.abs(diff) < Math.abs(ctcDiff) / 12) {
+      html += `<p><b>${hi}</b>'s CTC is <b>${inr(Math.abs(ctcDiff))}</b> higher, but it pays only <b>${inr(Math.abs(diff))}</b> more in a normal month.</p>`;
+    } else {
+      html += `<p><b>${hi}</b> pays <b>${inr(Math.abs(diff))}</b> more in a normal month.</p>`;
+    }
     html += `<p>First-year cash: ${na} ${inr(a.year1_cash)} · ${nb} ${inr(b.year1_cash)}.</p>`;
     r.forEach(x => {
       const row = x.exit[state.months[r.indexOf(x)] - 1];
       if (row && row.exit_cost) html += `<p>Leave ${x.offer.company || "it"} after ${row.month} months and you owe <b style="color:var(--red)">${inr(row.exit_cost)}</b>.</p>`;
     });
   }
-  fakes.forEach(x => { html += `<p style="color:var(--red)"><b style="color:var(--red)">${x.offer.company || "One offer"}</b> looks like a fake offer. Do not pay anything.</p>`; });
+  el.classList.toggle("bad", fakes.length > 0);
   el.innerHTML = html || (lines || []).map(l => `<p>${l}</p>`).join("");
 }
 
@@ -123,12 +129,15 @@ function renderOffer(i, r) {
   c.querySelector(".cname").textContent = (o.company || "Offer") + (o.role ? " · " + o.role : "");
   c.querySelector(".inhand").textContent = inr(r.monthly_inhand);
   c.querySelector(".vs").innerHTML = r.ctc ? `CTC / 12 says <s>${inr(r.ctc_div_12)}</s>` : "";
-  c.classList.toggle("fake", r.flags.some(f => ["fee", "free_email", "no_interview"].includes(f.rule)));
+  const isFake = r.flags.some(f => ["fee", "free_email", "no_interview"].includes(f.rule));
+  c.classList.toggle("fake", isFake);
+  c.querySelector(".big .lbl").textContent = isFake ? "If this offer were real (it looks fake)" : "In hand, a normal month";
 
   // Where the CTC goes.
   const fixedInHand = r.monthly_inhand * 12;
   const taxRegular = a.fixed - a.employee_pf - a.professional_tax - fixedInHand;
-  const extraTax = a.income_tax - taxRegular;
+  // monthly_inhand is rounded, so taxRegular can be off by a few rupees; clamp it.
+  const extraTax = Math.max(0, a.income_tax - (taxRegular < 100 ? 0 : taxRegular));
   const segs = [
     ["In your account (12 months)", fixedInHand, "--c-inhand"],
     ["Income tax", a.income_tax, "--c-tax"],
@@ -154,7 +163,7 @@ function renderOffer(i, r) {
   c.querySelector(".slider").value = m;
   const row = r.exit[m - 1];
   c.querySelector(".exit-txt").innerHTML = row.exit_cost
-    ? `You would have earned ${inr(row.earned_so_far)} in hand, and owe <b class="cost">${inr(row.exit_cost)}</b> (bond ${inr(row.bond)}, bonus payback ${inr(row.clawback)}). Net: ${inr(row.net_if_leave)}.`
+    ? `You would have earned ${inr(row.earned_so_far)} in hand, and owe <b class="cost">${inr(row.exit_cost)}</b> (${[row.bond ? "bond " + inr(row.bond) : "", row.clawback ? "joining bonus back " + inr(row.clawback) : ""].filter(Boolean).join(", ")}). Net: ${inr(row.net_if_leave)}.`
     : `Nothing to pay back. You would have earned ${inr(row.earned_so_far)} in hand.`;
 
   c.querySelector(".hl").innerHTML = r.explain.map(l => `<li>${l}</li>`).join("");

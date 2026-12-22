@@ -44,6 +44,7 @@
         <input type="file" class="pdf" accept="application/pdf" aria-label="Upload offer letter PDF">
         <textarea class="paste" rows="5" placeholder="…or paste the offer letter text here"></textarea>
         <button class="read" type="button">Read this letter</button>
+        <p class="hint">No letter handy? Download a sample: <a href="/static/samples/nimbus-offer.pdf">Nimbus</a> · <a href="/static/samples/kaveri-offer.pdf">Kaveri</a> · <a href="/static/samples/globalsoft-offer.pdf">GlobalSoft (fake)</a></p>
         <p class="err" hidden></p>
       </div>
     </div>
@@ -61,7 +62,7 @@
     <ul class="flags"></ul>
 
     <div class="exit">
-      <label>If I leave after <output class="mo">12</output> months
+      <label><span>If I leave after <output class="mo">12</output> months</span>
         <input type="range" class="slider" min="1" max="36" value="12">
       </label>
       <p class="exit-txt"></p>

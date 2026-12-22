@@ -186,7 +186,7 @@ def calculate(o: Offer) -> dict:
         },
         "not_in_pocket": not_in_pocket,
         "ctc_check": ctc_check(o),
-        "exit": exit_costs(o, monthly_inhand),
+        "exit": exit_costs(o, round(monthly_inhand)),
         "notes": notes,
     }
 

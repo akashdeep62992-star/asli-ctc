@@ -128,7 +128,8 @@ def parse_text(text: str) -> dict:
 
     first = lines[0] if lines else ""
     if first and first.isupper():
-        out["company"] = first.title()
+        name = re.sub(r"\s+(private limited|pvt\.? ltd\.?|limited|ltd\.?)$", "", first.strip(), flags=re.I)
+        out["company"] = name.title()
 
     role = re.search(r"(?:position|post|role) of ([A-Z][\w ]+?)(?: \(| at |\.|,)", text)
     if role:
