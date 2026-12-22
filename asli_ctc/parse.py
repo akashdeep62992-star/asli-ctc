@@ -30,6 +30,11 @@ CITY_STATE = {"bengaluru": "karnataka", "bangalore": "karnataka", "pune": "mahar
               "gurgaon": "haryana", "noida": "uttar pradesh", "new delhi": "delhi"}
 
 
+def clean_company(name: str) -> str:
+    name = re.sub(r"\s+(private limited|pvt\.? ltd\.?|limited|ltd\.?)\.?$", "", name.strip(), flags=re.I)
+    return name.title() if name.isupper() else name
+
+
 def to_rupees(num: str, unit: str | None) -> float:
     value = float(num.replace(",", ""))
     if unit and unit.lower() in ("lpa", "lakh", "lakhs", "l"):
@@ -128,8 +133,7 @@ def parse_text(text: str) -> dict:
 
     first = lines[0] if lines else ""
     if first and first.isupper():
-        name = re.sub(r"\s+(private limited|pvt\.? ltd\.?|limited|ltd\.?)$", "", first.strip(), flags=re.I)
-        out["company"] = name.title()
+        out["company"] = clean_company(first)
 
     role = re.search(r"(?:position|post|role) of ([A-Z][\w ]+?)(?: \(| at |\.|,)", text)
     if role:
@@ -149,8 +153,13 @@ def _numbers(text: str) -> list[float]:
 
 
 def numbers_appear(fields: dict, text: str) -> list[str]:
-    """Names of money fields whose value is NOT in the letter (used to check AI output)."""
+    """Names of money fields whose value is NOT in the letter (used to check AI output).
+
+    A figure counts as present if it is written in the letter, or is 12 times a
+    monthly figure written in the letter.
+    """
     money = ["ctc", "basic", "hra", "special", "variable", "joining_bonus", "gratuity_in_ctc",
              "insurance", "bond_amount", "fee_asked"]
-    present = set(round(n) for n in _numbers(text))
+    nums = _numbers(text)
+    present = set(round(n) for n in nums) | set(round(n * 12) for n in nums)
     return [k for k in money if fields.get(k) and round(fields[k]) not in present]

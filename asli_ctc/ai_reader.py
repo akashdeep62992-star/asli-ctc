@@ -102,6 +102,8 @@ def clean(raw: dict) -> dict:
     for k in STRS:
         if isinstance(raw.get(k), str) and raw[k].strip():
             out[k] = raw[k].strip()[:120]
+    if "company" in out:
+        out["company"] = parse.clean_company(out["company"])
     return out
 
 
