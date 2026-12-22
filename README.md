@@ -4,6 +4,8 @@
 
 Built by team **Code Tripod** for BuildSetu 2026 (Gyan Setu).
 
+**Try it live: https://asli-ctc.onrender.com** (free hosting: the first visit after a quiet spell takes up to a minute to wake up).
+
 ![Two offers compared](docs/compare.png)
 
 ## Why
