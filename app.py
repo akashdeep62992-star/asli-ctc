@@ -3,7 +3,7 @@ from __future__ import annotations
 
 from pathlib import Path
 
-from fastapi import FastAPI, File, HTTPException, UploadFile
+from fastapi import FastAPI, File, HTTPException, Request, UploadFile
 from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
@@ -29,6 +29,11 @@ def analyse(fields: dict) -> dict:
     return result
 
 
+def client_id(request: Request) -> str:
+    fwd = request.headers.get("x-forwarded-for", "")
+    return fwd.split(",")[0].strip() or (request.client.host if request.client else "unknown")
+
+
 @app.get("/")
 def index():
     return FileResponse(ROOT / "static" / "index.html")
@@ -48,14 +53,14 @@ class TextIn(BaseModel):
 
 
 @app.post("/api/parse-text")
-def parse_text(body: TextIn):
+def parse_text(body: TextIn, request: Request):
     if len(body.text) > MAX_TEXT:
         raise HTTPException(413, "Text too long")
-    return ai_reader.read_offer(body.text)
+    return ai_reader.read_offer(body.text, client=client_id(request))
 
 
 @app.post("/api/parse-pdf")
-async def parse_pdf(file: UploadFile = File(...)):
+async def parse_pdf(request: Request, file: UploadFile = File(...)):
     data = await file.read(MAX_UPLOAD + 1)
     if len(data) > MAX_UPLOAD:
         raise HTTPException(413, "PDF too large (max 2 MB)")
@@ -65,7 +70,7 @@ async def parse_pdf(file: UploadFile = File(...)):
         raise HTTPException(400, "Could not read this PDF. Try pasting the text instead.")
     if not text.strip():
         raise HTTPException(400, "This PDF has no text layer (it may be a scan). Paste the text instead.")
-    result = ai_reader.read_offer(text[:MAX_TEXT])
+    result = ai_reader.read_offer(text[:MAX_TEXT], client=client_id(request))
     result["text"] = text[:MAX_TEXT]
     return result
 

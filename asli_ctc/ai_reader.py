@@ -108,12 +108,34 @@ def clean(raw: dict) -> dict:
     return out
 
 
-def read_offer(text: str, caller=call_model) -> dict:
+AI_READS_PER_HOUR = 20
+_recent: dict[str, list[float]] = {}
+
+
+def allow(client: str, now: float | None = None) -> bool:
+    """Simple per-visitor limit so a public link cannot burn through the credits."""
+    import time
+    now = now or time.time()
+    hits = [t for t in _recent.get(client, []) if now - t < 3600]
+    if len(hits) >= AI_READS_PER_HOUR:
+        _recent[client] = hits
+        return False
+    hits.append(now)
+    _recent[client] = hits
+    if len(_recent) > 5000:
+        _recent.clear()
+    return True
+
+
+def read_offer(text: str, caller=call_model, client: str = "local") -> dict:
     """Return the regex result, improved by checked AI fields when a key is set."""
     base = parse.parse_text(text)
     base["reader"] = "regex"
     key = api_key()
     if not key:
+        return base
+    if not allow(client):
+        base["ai_error"] = "AI reading limit reached for now, used the built-in reader."
         return base
     try:
         ai = clean(caller(text, key))

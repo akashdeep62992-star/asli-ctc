@@ -59,3 +59,15 @@ def test_bad_json_falls_back(monkeypatch):
     def bad(t, k):
         raise ValueError("not json")
     assert ai_reader.read_offer(NIMBUS, caller=bad)["reader"] == "regex"
+
+
+def test_per_visitor_limit(monkeypatch):
+    _with_key(monkeypatch)
+    ai_reader._recent.clear()
+    ok = lambda t, k: {"ctc": 600000}
+    used = [ai_reader.read_offer(NIMBUS, caller=ok, client="1.2.3.4")["reader"]
+            for _ in range(ai_reader.AI_READS_PER_HOUR + 1)]
+    assert used[:-1] == ["ai"] * ai_reader.AI_READS_PER_HOUR
+    assert used[-1] == "regex"
+    assert ai_reader.read_offer(NIMBUS, caller=ok, client="5.6.7.8")["reader"] == "ai"
+    ai_reader._recent.clear()
